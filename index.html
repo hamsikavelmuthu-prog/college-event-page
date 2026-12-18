@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TechNova 2026 | National Level College Symposium</title>
   <style>
-    /* Basic Reset */
     * {
       margin: 0;
       padding: 0;
@@ -13,16 +12,21 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: #f4f7fb;
-      color: #222;
+      background-color: #090d16;
+      color: #f8fafc;
       line-height: 1.6;
     }
 
     /* Navigation Bar */
     header {
-      background: #0f172a;
-      color: #fff;
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
       padding: 1rem 5%;
       display: flex;
       justify-content: space-between;
@@ -33,16 +37,19 @@
     }
 
     .logo {
-      font-size: 1.4rem;
-      font-weight: bold;
-      color: #38bdf8;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     nav a {
-      color: #fff;
+      color: #e2e8f0;
       text-decoration: none;
-      margin-left: 1.2rem;
+      margin-left: 1.4rem;
       font-size: 0.95rem;
+      font-weight: 500;
       transition: color 0.2s;
     }
 
@@ -50,148 +57,224 @@
       color: #38bdf8;
     }
 
-    /* Hero Section */
+    /* Hero Banner with Background Image */
     .hero {
-      background: linear-gradient(135deg, #1e3a8a, #0ea5e9);
-      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(9, 13, 22, 0.82), rgba(30, 58, 138, 0.72)),
+        url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
       text-align: center;
-      padding: 5rem 1.5rem;
+      padding: 7rem 1.5rem;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #38bdf8;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
     }
 
     .hero h1 {
-      font-size: 2.8rem;
-      margin-bottom: 0.5rem;
+      font-size: 3.4rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(90deg, #ffffff, #7dd3fc, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       font-size: 1.15rem;
-      margin-bottom: 1.5rem;
-      opacity: 0.95;
+      color: #cbd5e1;
+      max-width: 650px;
+      margin: 0 auto 2rem;
     }
 
     .btn {
       display: inline-block;
-      background: #facc15;
-      color: #0f172a;
-      padding: 0.75rem 1.8rem;
-      border-radius: 6px;
+      background: linear-gradient(90deg, #0ea5e9, #8b5cf6);
+      color: #fff;
+      padding: 0.85rem 2.2rem;
+      border-radius: 8px;
       text-decoration: none;
-      font-weight: bold;
+      font-weight: 700;
       border: none;
       cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
     .btn:hover {
-      background: #eab308;
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.65);
     }
 
     /* Sections */
     section {
-      max-width: 1050px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 3.5rem 1.5rem;
+      padding: 4rem 1.5rem;
     }
 
     h2 {
       text-align: center;
-      font-size: 2rem;
-      margin-bottom: 2rem;
-      color: #0f172a;
-    }
-
-    /* Events Grid */
-    .events-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: #fff;
-      padding: 1.5rem;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      border-top: 4px solid #0ea5e9;
-    }
-
-    .card h3 {
-      margin-bottom: 0.5rem;
-      color: #1e3a8a;
-    }
-
-    /* Schedule Table */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: #fff;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    }
-
-    th, td {
-      padding: 0.9rem 1rem;
-      text-align: left;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    th {
-      background: #1e3a8a;
+      font-size: 2.2rem;
+      margin-bottom: 2.5rem;
       color: #fff;
     }
 
+    h2 span {
+      color: #38bdf8;
+    }
+
+    /* Events Grid with Images */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #38bdf8;
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 1.25rem;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #a855f7;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .card h3 {
+      margin: 0.35rem 0 0.5rem;
+      color: #fff;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    /* Schedule Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #111827;
+    }
+
+    th, td {
+      padding: 1rem 1.2rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    th {
+      background: #1e293b;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
     tr:hover {
-      background: #f1f5f9;
+      background: rgba(56, 189, 248, 0.06);
     }
 
     /* Registration Form */
     .form-box {
-      max-width: 550px;
+      max-width: 560px;
       margin: 0 auto;
-      background: #fff;
-      padding: 2rem;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      background: #111827;
+      padding: 2.2rem;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
 
     .form-group {
-      margin-bottom: 1rem;
+      margin-bottom: 1.15rem;
     }
 
     label {
       display: block;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.35rem;
       font-weight: 600;
+      color: #e2e8f0;
+      font-size: 0.9rem;
     }
 
     input, select {
       width: 100%;
-      padding: 0.65rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
+      padding: 0.75rem;
+      background: #090d16;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #fff;
       font-size: 0.95rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #38bdf8;
     }
 
     .success-msg {
       display: none;
       margin-top: 1rem;
-      padding: 0.75rem;
-      background: #dcfce7;
-      color: #166534;
-      border-radius: 6px;
+      padding: 0.85rem;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid #22c55e;
+      color: #86efac;
+      border-radius: 8px;
       text-align: center;
       font-weight: 600;
     }
 
     /* Footer */
     footer {
-      background: #0f172a;
-      color: #cbd5e1;
+      background: #05080f;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
       text-align: center;
-      padding: 2rem 1rem;
+      padding: 2.5rem 1rem;
       margin-top: 2rem;
+    }
+
+    footer h3 {
+      color: #fff;
+      margin-bottom: 0.5rem;
     }
 
     footer p {
@@ -202,7 +285,7 @@
 </head>
 <body>
 
-  <!-- Header & Navigation -->
+  <!-- Header -->
   <header>
     <div class="logo">TechNova '26</div>
     <nav>
@@ -216,86 +299,108 @@
 
   <!-- Hero Banner -->
   <div class="hero">
+    <div class="hero-badge">MARCH 15, 2026 &bull; CHENNAI</div>
     <h1>TechNova 2026</h1>
-    <p>National Level Technical Symposium &bull; Department of Computer Science &bull; March 15, 2026</p>
+    <p>National Level Technical Symposium by the Department of Computer Science. Compete, innovate, and win exciting cash prizes.</p>
     <a href="#register" class="btn">Register Now</a>
   </div>
 
   <!-- About Section -->
   <section id="about">
-    <h2>About the Symposium</h2>
-    <p style="text-align: center; max-width: 750px; margin: 0 auto;">
-      TechNova is an annual national-level technical symposium bringing together students, innovators, and tech enthusiasts to compete, collaborate, and showcase their skills across coding, design, and emerging technologies. Cash prizes and certificates await all winners!
+    <h2>About the <span>Symposium</span></h2>
+    <p style="text-align: center; max-width: 720px; margin: 0 auto; color: #cbd5e1;">
+      TechNova brings together the brightest student minds from across the country to compete in coding, AI research, web design, and technical quizzes. Certificates and trophies will be awarded to all winners.
     </p>
   </section>
 
-  <!-- Events Section -->
+  <!-- Events Section with Images -->
   <section id="events">
-    <h2>Events</h2>
+    <h2>Featured <span>Events</span></h2>
     <div class="events-grid">
       <div class="card">
-        <h3>Paper Presentation</h3>
-        <p>Present your innovative research ideas on AI, Cloud Computing, Cybersecurity, or IoT. (Team of 2–3)</p>
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80" alt="Paper Presentation">
+        <div class="card-body">
+          <div class="card-tag">Team of 2–3</div>
+          <h3>Paper Presentation</h3>
+          <p>Pitch your research on AI, Cloud Computing, Cybersecurity, or IoT to expert judges.</p>
+        </div>
       </div>
+
       <div class="card">
-        <h3>Code Debugging</h3>
-        <p>Race against the clock to fix bugs in C, Python, and Java programs. (Individual)</p>
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" alt="Code Debugging">
+        <div class="card-body">
+          <div class="card-tag">Individual</div>
+          <h3>Code Debugging</h3>
+          <p>Race against the clock to identify and fix logical and syntax bugs in C, Python, and Java.</p>
+        </div>
       </div>
+
       <div class="card">
-        <h3>Web Design Challenge</h3>
-        <p>Build a responsive, creative webpage from scratch in 90 minutes. (Team of 2)</p>
+        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80" alt="Web Design Challenge">
+        <div class="card-body">
+          <div class="card-tag">Team of 2</div>
+          <h3>Web Design Challenge</h3>
+          <p>Design and build a modern, responsive website from scratch in just 90 minutes.</p>
+        </div>
       </div>
+
       <div class="card">
-        <h3>Tech Quiz</h3>
-        <p>Test your knowledge of programming, tech history, and current IT trends. (Team of 2)</p>
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Tech Quiz">
+        <div class="card-body">
+          <div class="card-tag">Team of 2</div>
+          <h3>Tech Quiz</h3>
+          <p>Test your knowledge of programming, tech history, and the latest IT industry trends.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Schedule Section -->
   <section id="schedule">
-    <h2>Event Schedule</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Time</th>
-          <th>Event</th>
-          <th>Venue</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>09:00 AM – 09:45 AM</td>
-          <td>Registration &amp; Inauguration</td>
-          <td>Main Auditorium</td>
-        </tr>
-        <tr>
-          <td>10:00 AM – 12:00 PM</td>
-          <td>Paper Presentation</td>
-          <td>Seminar Hall A</td>
-        </tr>
-        <tr>
-          <td>10:30 AM – 12:00 PM</td>
-          <td>Code Debugging</td>
-          <td>Computer Lab 1</td>
-        </tr>
-        <tr>
-          <td>01:30 PM – 03:00 PM</td>
-          <td>Web Design Challenge</td>
-          <td>Computer Lab 2</td>
-        </tr>
-        <tr>
-          <td>03:15 PM – 04:15 PM</td>
-          <td>Tech Quiz &amp; Prize Distribution</td>
-          <td>Main Auditorium</td>
-        </tr>
-      </tbody>
-    </table>
+    <h2>Event <span>Schedule</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Event</th>
+            <th>Venue</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>09:00 AM – 09:45 AM</td>
+            <td>Registration &amp; Inauguration</td>
+            <td>Main Auditorium</td>
+          </tr>
+          <tr>
+            <td>10:00 AM – 12:00 PM</td>
+            <td>Paper Presentation</td>
+            <td>Seminar Hall A</td>
+          </tr>
+          <tr>
+            <td>10:30 AM – 12:00 PM</td>
+            <td>Code Debugging</td>
+            <td>Computer Lab 1</td>
+          </tr>
+          <tr>
+            <td>01:30 PM – 03:00 PM</td>
+            <td>Web Design Challenge</td>
+            <td>Computer Lab 2</td>
+          </tr>
+          <tr>
+            <td>03:15 PM – 04:15 PM</td>
+            <td>Tech Quiz &amp; Prize Distribution</td>
+            <td>Main Auditorium</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <!-- Registration Form -->
   <section id="register">
-    <h2>Student Registration</h2>
+    <h2>Student <span>Registration</span></h2>
     <div class="form-box">
       <form id="symposiumForm">
         <div class="form-group">
@@ -328,7 +433,7 @@
     </div>
   </section>
 
-  <!-- Footer / Contact -->
+  <!-- Footer -->
   <footer id="contact">
     <h3>Contact Us</h3>
     <p>Department of Computer Science &amp; Engineering, ABC College of Engineering</p>
@@ -336,7 +441,6 @@
     <p>&copy; 2026 TechNova Symposium. All rights reserved.</p>
   </footer>
 
-  <!-- Simple JS for Form Feedback -->
   <script>
     document.getElementById('symposiumForm').addEventListener('submit', function(e) {
       e.preventDefault();
